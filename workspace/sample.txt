@@ -1,0 +1,5 @@
+linux
+ubuntu
+linux
+bash
+linux
