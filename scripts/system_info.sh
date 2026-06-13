@@ -2,40 +2,40 @@
 RED='\033[1;31m'
 GREEN='\033[1;32m'
 YELLOW='\033[1;33m'
-BLUE='\033[1;34m'
-CYAN='\033[1;35m'
-RESET='\033[1;0m'
-clear
+CYAN='\033[1;36m'
+NC='\033[0m'
 
-echo -e "${GREEN}=================================${NC}"
-echo " ${GREEN}    SYSTEM INFORMATION${NC} "
-echo "${GREEN}=================================${NC}"
+while true; do
+    clear
+    echo "===================================="
+    echo "       SYSTEM INFORMATION"
+    echo "===================================="
+    echo "1. Show All Info"
+    echo "2. Return To Main Menu"
+    echo "===================================="
+    read -p "Choose: " choice
 
-echo
-echo "Hostname:"
-hostname
+    if ! [[ "$choice" =~ ^[1-2]$ ]]; then
+        echo -e "${RED}Invalid option!${NC}"
+        read -p "Press Enter..."; continue
+    fi
 
-echo 
-echo "Current User:"
-whoami
-
-echo
-echo "Current Date:"
-date
-
-echo
-echo "System Uptime:"
-uptime
-
-echo
-echo "Disk Usage:"
-df -h
-
-echo 
-echo "Kernal Information"
-uname -a
-
-echo 
-echo "================================="
-
-read -p  "Press Enter to return..."
+    case $choice in
+        1)
+            echo ""
+            echo "Current Date:"; date
+            echo ""
+            echo "System Uptime:"; uptime
+            echo ""
+            echo "Disk Usage:"; df -h
+            echo ""
+            echo "Kernel Information:"; uname -a
+            echo ""
+            echo "[$(date '+%Y-%m-%d %H:%M:%S')] [$(whoami)] Viewed system info" >> logs/dashboard.log
+            read -p "Press Enter..."
+            ;;
+        2)
+            break
+            ;;
+    esac
+done

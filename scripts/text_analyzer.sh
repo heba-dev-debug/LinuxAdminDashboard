@@ -7,14 +7,18 @@ do
     echo "===================================="
     echo "        TEXT ANALYZER"
     echo "===================================="
-    echo "1. Count Lines"
-    echo "2. Search Keyword"
-    echo "3. Show Unique Lines"
-    echo "4. Sort File"
-    echo "5. Return To Main Menu"
-    echo "===================================="
+echo "1. Count Lines"
+echo "2. Search Keyword in sample.txt"
+echo "3. Show Unique Lines"
+echo "4. Sort File"
+echo "5. Search in ALL files"
+echo "6. Return To Main Menu"   
+ echo "===================================="
 
-    read -p "Choose: " choice
+    if ! [[ "$choice" =~ ^[1-5]$ ]]; then
+    echo -e "${RED}Invalid option. Choose 1-5.${NC}"
+    read -p "Press Enter..."; continue
+fi
 
     case $choice in
 
@@ -24,8 +28,12 @@ do
             ;;
 
         2)
-            read -p "Keyword: " keyword
+            if [[ -z "$keyword" ]]; then
+    echo -e "${RED}Error: keyword cannot be empty!${NC}"
+    read -p "Press Enter..."; continue
+fi
             grep "$keyword" workspace/sample.txt
+echo "[$(date '+%Y-%m-%d %H:%M:%S')] [$(whoami)] Searched for keyword: $keyword" >> logs/dashboard.log
             read -p "Press Enter..."
             ;;
 
@@ -39,10 +47,27 @@ do
             read -p "Press Enter..."
             ;;
 
-        5)
-            break
-            ;;
+     5)
+    read -p "Enter keyword to search: " keyword
+    if [[ -z "$keyword" ]]; then
+        echo -e "${RED}Error: keyword cannot be empty!${NC}"
+        read -p "Press Enter..."; continue
+    fi
+    echo ""
+    echo -e "${CYAN}Searching all files in workspace/ for: $keyword${NC}"
+    echo "===================================="
+    grep -r "$keyword" workspace/ --include="*.txt" -n
+    if [ $? -ne 0 ]; then
+        echo -e "${YELLOW}No matches found.${NC}"
+    fi
+    echo "===================================="
+    echo "[$(date '+%Y-%m-%d %H:%M:%S')] [$(whoami)] Multi-file search for: $keyword" >> logs/dashboard.log
+    read -p "Press Enter..."
+    ;;
 
+6)
+    break
+    ;;
         *)
             echo "Invalid Option"
             read -p "Press Enter..."

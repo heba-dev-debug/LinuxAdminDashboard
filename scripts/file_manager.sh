@@ -25,14 +25,35 @@ do
     case $choice in
 
         1)
-            read -p "Directory Name: " dirname
+            if [[ -z "$dirname" ]]; then
+    echo -e "${RED}Error: name cannot be empty!${NC}"
+    read -p "Press Enter..."; continue
+fi
+if [[ "$dirname" =~ [^a-zA-Z0-9._-] ]]; then
+    echo -e "${RED}Error: use only letters, numbers, dot, dash!${NC}"
+    read -p "Press Enter..."; continue
+fi
             mkdir workspace/$dirname
+if [ $? -ne 0 ]; then
+    echo -e "${RED}Failed to create directory!${NC}"
+else
+
+    echo -e "${GREEN}Directory created successfully!${NC}"
+echo "[$(date '+%Y-%m-%d %H:%M:%S')] [$(whoami)] Created directory: $dirname" >> logs/dashboard.log
+fi
             echo -e "${GREEN}Directory Created Successfully${NC}"
             read -p "Press Enter..."
             ;;
 
         2)
-            read -p "File Name: " filename
+           if [[ -z "$filename" ]]; then
+    echo -e "${RED}Error: name cannot be empty!${NC}"
+    read -p "Press Enter..."; continue
+fi
+if [[ "$filename" =~ [^a-zA-Z0-9._-] ]]; then
+    echo -e "${RED}Error: use only letters, numbers, dot, dash!${NC}"
+    read -p "Press Enter..."; continue
+fi
             touch workspace/$filename
             echo -e "${YELLOW}File Created Successfully${YELLOW}"
             read -p "Press Enter..."
@@ -46,7 +67,14 @@ do
             ;;
 
         4)
-            read -p "File Name To Delete: " filename
+            if [[ -z "$filename" ]]; then
+    echo -e "${RED}Error: name cannot be empty!${NC}"
+    read -p "Press Enter..."; continue
+fi
+if [ ! -f "workspace/$filename" ]; then
+    echo -e "${RED}Error: file does not exist!${NC}"
+    read -p "Press Enter..."; continue
+fi
             rm -f workspace/$filename
             echo -e "${GREEN}File Deleted Successfully${NC}"
             read -p "Press Enter..."

@@ -27,6 +27,6 @@ cut -d: -f1 /etc/passwd
 
 echo
 echo "===================================="
-
+echo "[$(date '+%Y-%m-%d %H:%M:%S')] [$(whoami)] Viewed users and groups" >> logs/dashboard.log
 read -p "Press Enter to return..."
 
