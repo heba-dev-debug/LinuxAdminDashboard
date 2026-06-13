@@ -1,0 +1,28 @@
+[1;33m====================================
+[1;33mSMART LINUX ADMIN DASHBOARD REPORT
+[1;33m====================================
+
+Generated Date:
+Tue Jun  9 11:43:47 PM EEST 2026
+
+Current User:
+yasmin
+
+Hostname:
+yasmin
+
+Kernel Information:
+Linux yasmin 6.17.0-29-generic #29~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Mon May 11 10:30:58 UTC 2 x86_64 x86_64 x86_64 GNU/Linux
+
+Disk Usage:
+Filesystem      Size  Used Avail Use% Mounted on
+tmpfs           392M  1.7M  390M   1% /run
+/dev/sda2        31G   14G   16G  45% /
+tmpfs           2.0G     0  2.0G   0% /dev/shm
+tmpfs           5.0M  8.0K  5.0M   1% /run/lock
+tmpfs           392M  124K  392M   1% /run/user/1000
+
+Memory Usage:
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       1.1Gi       766Mi        39Mi       2.3Gi       2.8Gi
+Swap:          3.8Gi          0B       3.8Gi

@@ -1,4 +1,10 @@
 #!/bin/bash
+RED='\033[1;31m'
+GREEN='\033[1;32m'
+YELLOW='\033[1;33m'
+BLUE='\033[1;34m'
+CYAN='\033[1;35m'
+RESET=='\033[0m'
 
 while true
 do
@@ -21,14 +27,14 @@ do
         1)
             read -p "Directory Name: " dirname
             mkdir workspace/$dirname
-            echo "Directory Created Successfully"
+            echo -e "${GREEN}Directory Created Successfully${NC}"
             read -p "Press Enter..."
             ;;
 
         2)
             read -p "File Name: " filename
             touch workspace/$filename
-            echo "File Created Successfully"
+            echo -e "${YELLOW}File Created Successfully${YELLOW}"
             read -p "Press Enter..."
             ;;
 
@@ -42,7 +48,7 @@ do
         4)
             read -p "File Name To Delete: " filename
             rm -f workspace/$filename
-            echo "File Deleted Successfully"
+            echo -e "${GREEN}File Deleted Successfully${NC}"
             read -p "Press Enter..."
             ;;
 
@@ -51,7 +57,7 @@ do
             ;;
 
         *)
-            echo "Invalid Option"
+            echo -e "${RED}Invalid Option${NC}"
             read -p "Press Enter..."
             ;;
 
